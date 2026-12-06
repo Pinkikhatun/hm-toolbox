@@ -1,7 +1,7 @@
 function Y = retraction(H, TH, t)
 %RETRACTION Retraction on the HSS quotient manifold.
 
-if nargin < 2
+if nargin < 3
     t = 1;
 end
 
@@ -33,7 +33,8 @@ else
     % Y.B21 = H.B21 + t*TH.TB21;
      %% Recursive HSS blocks
     Y.A11 = retraction(H.A11, TH.TA11, t);
-    Y.A22 = retraction(H.A11, TH.TA22, t);
+    % Y.A22 = retraction(H.A11, TH.TA22, t);
+    Y.A22 = retraction(H.A22, TH.TA22, t);
 
     %% Retract transfer matrix R
     R  = [H.Rl; H.Rr];

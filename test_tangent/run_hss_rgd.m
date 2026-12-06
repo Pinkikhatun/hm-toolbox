@@ -10,9 +10,9 @@ clear; clear functions; clc;
 % addpath('/Users/pinki/Downloads/HSS_MATLAB/hm-toolbox')
 % rng(0);
 
-r = 2;
-hssoption('block-size', 4);
-n = 16;
+r = 3;
+hssoption('block-size', 32);
+n = 512;
 
 H = hssgallery('rand', n, r);      % starting point on M_HSS
 % A = randn(n);                      % target

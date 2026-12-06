@@ -194,12 +194,16 @@ if H.leafnode
     check_orthonormal(H.V, 'V');
 else
     expected = [r, r];
-    blocks = {H.B12, H.B21, H.Rl, H.Rr, H.Wl, H.Wr};
+    if H.topnode
+        blocks = {H.B12, H.B21};
+    else
+        blocks = {H.B12, H.B21, H.Rl, H.Rr, H.Wl, H.Wr};
+    end
     for k = 1:numel(blocks)
         if ~isequal(size(blocks{k}), expected)
             error('hssfixedrankfactory:nonuniformrank', ...
-                  ['The current HSSTANGENT implementation requires every ' ...
-                   'coupling and transfer block to be %d-by-%d.'], r, r);
+                ['The current HSSTANGENT implementation requires every ' ...
+                'coupling and transfer block to be %d-by-%d.'], r, r);
         end
     end
     check_orthonormal([H.Rl; H.Rr], 'R');
